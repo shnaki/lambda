@@ -29,32 +29,32 @@ def lambda_handler(event, context):
     print(emoji_type)
     print(message)
 
-    # In Python, you can create a variable with no value using the Built-in constant None. This means the variable "custom_message" currently has no value.
-    custom_message = None
+    # In Python, you can create a variable with no value using the Built-in constant None. This means the variable "feeling" currently has no value.
+    feeling = None
 
     # In Python, we use the if-elif-else to create a conditional execution. https://docs.python.org/3/reference/compound_stmts.html#the-if-statement
     # That is, if the value of emoji_type is equal to 0, we execute the statement inside its block
     if emoji_type == 0:
         # Only execute if emoji_type is equal to 0
-        # The variable custom_message combines "Message for code 0:" string with the variable message
-        custom_message = "Message for code 0: " + message
+        # The variable feeling combines "Message for code 0:" string with the variable message
+        feeling = "positive"
 
     elif emoji_type == 1:
-        # The variable custom_message combines "Message for code 1:" string with the variable message
-        custom_message = "Message for code 1: " + message
+        # The variable feeling combines "Message for code 1:" string with the variable message
+        feeling = "neutral"
 
     else:
-        # The variable custom_message combines "Message for all other codes:" string with the variable message
-        custom_message = "Message for all other codes: " + message
+        # The variable feeling combines "Message for all other codes:" string with the variable message
+        feeling = "negative"
 
     # Optionally, the handler can return a value. What happens to the returned value depends on the invocation type you use when invoking the Lambda function
     # In this lab we use synchronous execution, so we need to create a response for the lambda function.
-    # We created a "response" variable that has a structure of name-value pairs using the emoji_type and custom_message created earlier.
+    # We created a "response" variable that has a structure of name-value pairs using the emoji_type and feeling created earlier.
     response = {
         # In this name-value pair, the literal value "message" will store the value of the original message variable.
         "message": message,
-        # In this name-value pair, the literal value "custom_message" will store the value of the custom_message variable.
-        "custom_message": custom_message,
+        # In this name-value pair, the literal value "feeling" will store the value of the feeling variable.
+        "feeling": feeling,
     }
 
     # Finally, we return the values from response variable to the caller, which could be a test event or an AWS service performing a synchronous call.
