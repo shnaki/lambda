@@ -159,6 +159,18 @@ class CdkappStack(Stack):
         # add depends on for the listener to wait for the ec2 instance
         listener.node.add_dependency(ec2_instance)
 
+                # create a t3.micro ec2 instance for the web server in a private egress subnet and vpc.availability_zones[1]
+        ec2_instance2 = ec2.Instance(self, "MyInstance2",
+            instance_type = ec2.InstanceType("t3.micro"),
+            machine_image = amzn_linux,
+            vpc = vpc,
+            vpc_subnets = ec2.SubnetSelection(subnet_type = ec2.SubnetType.PRIVATE_WITH_EGRESS),
+            availability_zone = vpc.availability_zones[1],
+            user_data = ec2_user_data,
+            security_group = ec2_sg,
+            role = iam.Role.from_role_name(self, "ec2_instance_role2", "ec2_instance_role")
+        )
+
 
 
 
